@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Our Services | BrightSmile Dental Chicago</title>
+<meta content="Explore our comprehensive dental services including general dentistry, cosmetic procedures, emergency care, orthodontics, and more at BrightSmile Dental." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          "error-container": "#ffdad6","surface-container-low": "#f2f4f6","surface-container-high": "#e6e8ea",
+          "surface-container": "#eceef0","primary-container": "#131b2e","inverse-primary": "#bec6e0",
+          "primary-fixed-dim": "#bec6e0","tertiary": "#000000","primary-fixed": "#dae2fd",
+          "surface-container-highest": "#e0e3e5","secondary-container": "#39b8fd","surface-container-lowest": "#ffffff",
+          "on-error": "#ffffff","surface-variant": "#e0e3e5","on-tertiary-container": "#009485",
+          "primary": "#000000","background": "#f7f9fb","on-primary": "#ffffff","surface-bright": "#f7f9fb",
+          "on-surface-variant": "#45464d","on-secondary-fixed": "#001e2f","on-tertiary": "#ffffff",
+          "surface-dim": "#d8dadc","secondary-fixed": "#c9e6ff","on-secondary": "#ffffff",
+          "on-primary-container": "#7c839b","surface-tint": "#565e74","on-surface": "#191c1e",
+          "on-secondary-container": "#004666","inverse-on-surface": "#eff1f3","tertiary-fixed": "#62fae3",
+          "on-error-container": "#93000a","outline-variant": "#c6c6cd","on-primary-fixed-variant": "#3f465c",
+          "secondary": "#006591","tertiary-container": "#00201c","surface": "#f7f9fb",
+          "inverse-surface": "#2d3133","on-secondary-fixed-variant": "#004c6e","tertiary-fixed-dim": "#3cddc7",
+          "on-primary-fixed": "#131b2e","secondary-fixed-dim": "#89ceff","on-background": "#191c1e",
+          "error": "#ba1a1a","outline": "#76777d"
+        },
+        spacing: {
+          "container-max": "1280px","section-padding-mobile": "48px","section-padding-desktop": "80px",
+          "base": "8px","margin-mobile": "16px","gutter": "24px"
+        }
+      }
+    }
+  }
+</script>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body class="bg-background text-on-background selection:bg-secondary-container selection:text-on-secondary-container" style="font-family: Inter, sans-serif;">
+
+<!-- Urgency Banner -->
+<div class="w-full bg-primary-container text-white py-2 px-4 flex items-center justify-center gap-3">
+  <span class="material-symbols-outlined text-[16px] text-secondary-container">emergency</span>
+  <p class="text-xs text-center"><strong>Dental Emergency?</strong> Same-day appointments available. <a href="tel:5551234567" class="text-secondary-container font-bold hover:underline">(555) 123-4567</a></p>
+</div>
+
+<!-- Header -->
+<nav class="sticky top-0 w-full z-50 glass-header border-b border-outline-variant">
+  <div class="max-w-container-max mx-auto flex justify-between items-center px-6 h-16 md:h-20">
+    <div class="flex items-center gap-4">
+      <button class="md:hidden flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-container-low transition-all" id="menuTrigger" aria-label="Open menu">
+        <span class="material-symbols-outlined text-secondary">menu</span>
+      </button>
+      <a class="flex items-center gap-2" href="index.html">
+        <div class="w-8 h-8 bg-secondary rounded-lg flex items-center justify-center">
+          <span class="material-symbols-outlined text-white text-[18px]" style="font-variation-settings:'FILL' 1;">dentistry</span>
+        </div>
+        <span class="font-bold text-xl text-primary tracking-tight hidden sm:block">BrightSmile <span class="text-secondary">Dental</span></span>
+      </a>
+    </div>
+    <div class="hidden md:flex items-center gap-8">
+      <a class="font-semibold text-sm text-on-surface-variant hover:text-secondary transition-colors" href="index.html">Home</a>
+      <a class="font-semibold text-sm text-secondary border-b-2 border-secondary pb-0.5" href="services.html">Services</a>
+      <a class="font-semibold text-sm text-on-surface-variant hover:text-secondary transition-colors" href="index.html#gallery">Smile Gallery</a>
+      <a class="font-semibold text-sm text-on-surface-variant hover:text-secondary transition-colors" href="index.html#testimonials">Testimonials</a>
+      <a class="font-semibold text-sm text-on-surface-variant hover:text-secondary transition-colors" href="contact.html">Contact</a>
+    </div>
+    <a href="contact.html" class="bg-secondary text-white font-semibold text-sm px-6 py-3 rounded-lg shadow-sm hover:shadow-md hover:bg-on-secondary-fixed-variant active:scale-95 transition-all">BOOK NOW</a>
+  </div>
+</nav>
+
+<!-- Mobile Drawer -->
+<div class="fixed inset-0 bg-black/40 z-[60] hidden opacity-0 transition-opacity duration-300" id="drawerOverlay"></div>
+<aside class="fixed top-0 left-0 h-full w-80 bg-surface z-[70] -translate-x-full transition-transform duration-300 ease-in-out shadow-2xl" id="navDrawer">
+  <div class="flex flex-col h-full py-6">
+    <div class="px-6 mb-8 flex justify-between items-center">
+      <span class="font-bold text-xl text-primary">Menu</span>
+      <button class="material-symbols-outlined text-on-surface-variant" id="closeDrawer">close</button>
+    </div>
+    <nav class="flex flex-col">
+      <a class="flex items-center gap-4 py-4 px-6 text-on-surface-variant hover:bg-surface-container-high mx-2 rounded-full mb-1 transition-colors font-semibold text-sm" href="index.html"><span class="material-symbols-outlined">home</span>Home</a>
+      <a class="flex items-center gap-4 py-4 px-6 bg-secondary-container text-on-secondary-container mx-2 rounded-full mb-1 font-semibold text-sm" href="services.html"><span class="material-symbols-outlined">medical_services</span>Services</a>
+      <a class="flex items-center gap-4 py-4 px-6 text-on-surface-variant hover:bg-surface-container-high mx-2 rounded-full mb-1 transition-colors font-semibold text-sm" href="index.html#gallery"><span class="material-symbols-outlined">photo_library</span>Smile Gallery</a>
+      <a class="flex items-center gap-4 py-4 px-6 text-on-surface-variant hover:bg-surface-container-high mx-2 rounded-full mb-1 transition-colors font-semibold text-sm" href="index.html#testimonials"><span class="material-symbols-outlined">rate_review</span>Testimonials</a>
+      <a class="flex items-center gap-4 py-4 px-6 text-on-surface-variant hover:bg-surface-container-high mx-2 rounded-full mb-1 transition-colors font-semibold text-sm" href="contact.html"><span class="material-symbols-outlined">location_on</span>Contact Us</a>
+    </nav>
+    <div class="mt-auto px-6 pt-6 border-t border-outline-variant mx-4">
+      <a href="contact.html" class="w-full bg-secondary text-white font-semibold text-sm px-6 py-3 rounded-lg flex items-center justify-center gap-2 hover:shadow-lg transition-all">
+        <span class="material-symbols-outlined text-[18px]">calendar_today</span>Book Appointment
+      </a>
+    </div>
+  </div>
+</aside>
+
+<main>
+  <!-- Page Hero -->
+  <section class="relative py-20 md:py-28 bg-primary-container overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute top-10 left-10 w-64 h-64 rounded-full bg-secondary-container blur-3xl"></div>
+      <div class="absolute bottom-10 right-10 w-96 h-96 rounded-full bg-secondary blur-3xl"></div>
+    </div>
+    <div class="max-w-container-max mx-auto px-6 relative z-10">
+      <div class="max-w-2xl fade-in-section">
+        <nav class="flex items-center gap-2 text-xs text-on-primary-container mb-6" aria-label="Breadcrumb">
+          <a href="index.html" class="hover:text-white transition-colors">Home</a>
+          <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+          <span class="text-white font-semibold">Services</span>
+        </nav>
+        <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-6 tracking-tight leading-tight">
+          Complete Dental<br/><span class="text-secondary-container">Care Services</span>
+        </h1>
+        <p class="text-on-primary-container text-lg leading-relaxed mb-8 max-w-xl">From routine cleanings to complete smile makeovers, our expert team delivers exceptional care using the latest dental technology.</p>
+        <a href="contact.html" class="inline-flex items-center gap-2 bg-secondary text-white font-semibold text-sm px-8 py-4 rounded-lg shadow-lg hover:shadow-xl transition-all">
+          Book a Consultation <span class="material-symbols-outlined text-[18px]">calendar_today</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Grid -->
+  <section class="py-20 md:py-24 bg-background">
+    <div class="max-w-container-max mx-auto px-6">
+      <div class="text-center mb-16 fade-in-section">
+        <span class="inline-block text-secondary font-semibold text-xs uppercase tracking-widest mb-3">Our Specialties</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-primary tracking-tight">Everything Your Smile Needs</h2>
+      </div>
+
+      <!-- General Dentistry -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20 fade-in-section" id="general">
+        <div>
+          <div class="inline-flex items-center gap-2 bg-secondary-fixed text-secondary px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider mb-6">
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings:'FILL' 1;">dentistry</span>
+            General Dentistry
+          </div>
+          <h3 class="text-2xl md:text-3xl font-bold text-primary mb-4 tracking-tight">The Foundation of a Healthy Smile</h3>
+          <p class="text-on-surface-variant leading-relaxed mb-6 text-sm">Our preventive care services are designed to detect and address problems early, saving you time, discomfort, and money. Regular visits are the cornerstone of lifelong dental health.</p>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center gap-3 text-sm text-on-surface"><span class="material-symbols-outlined text-on-tertiary-container text-[20px]" style="font-variation-settings:'FILL' 1;">check_circle</span>Comprehensive dental exams & X-rays</li>
+            <li class="flex items-center gap-3 text-sm text-on-surface"><span class="material-symbols-outlined text-on-tertiary-container text-[20px]" style="font-variation-settings:'FILL' 1;">check_circle</span>Professional teeth cleaning (prophylaxis)</li>
+            <li class="flex items-center gap-3 text-sm text-on-surface"><span class="material-symbols-outlined text-on-tertiary-container text-[20px]" style="font-variation-settings:'FILL' 1;">check_circle</span>Gum disease screening & treatment</li>
+            <li class="flex items-center gap-3 text-sm text-on-surface"><span class="material-symbols-outlined text-on-tertiary-container text-[20px]" style="font-variation-settings:'FILL' 1;">check_circle</span>Tooth-colored fillings</li>
+            <li class="flex items-center gap-3 text-sm text-on-surface"><span class="material-symbols-outlined text-on-tertiary-container text-[20px]" style="font-variation-settings:'FILL' 1;">check_circle</span>Oral cancer screening</li>
+          </ul>
+          <a href="contact.html" class="inline-flex items-center gap-2 bg-secondary text-white font-semibold text-sm px-6 py-3 rounded-lg hover:shadow-lg transition-all">
+            Schedule a Cleaning <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </a>
+        </div>
+        <div class="relative rounded-3xl overflow-hidden shadow-2xl h-[400px]">
+          <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAATynvw53sStX6FN9ePvpPHFJnvkDONkupigGMRD2BNQpgjNUd4kPtUxFc6JTZ3p19x1YyscatbGxLmJ_3kVlY12KuCS1Gzr6o4BpeM9W-qB2q7mXyScRN6CEmltNGjNozhxxt5HuE63FPLOTUQ5Jp06tsgukOzlk4SU02zHoSHg0vj7D1XEIVB52Baxukf2tS60lMSOfnJmY5hZ1iOYIpsPseV9uXxGTe_iXmO4pP6oVu-EnEX1QDWbsSoURqIrRi6VQ4Lnngsb3a" alt="General dentistry clinic interior"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+        </div>
+      </div>
+
+      <!-- Cosmetic Dentistry -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20 fade-in-section" id="cosmetic">
+        <div class="order-2 lg:order-1 relative rounded-3xl overflow-hidden shadow-2xl h-[400px]">
+          <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYGXgWEsC5L1OdyzplRvPxOKuaPEkbUmCm1p5b5VY4HTuX4snoonUqLmiiKnyK3bzwDipBbQaquqI-a8_c1H88DY6MhNHtVu7foH3zmRdkp8q0FbfayU5ITAd_DXsiqAjh-JCfvPshgXJ3Ao3fN1ZkCiyzDResjXIi3kALmrLZMlXnExhgm8CwiZVPC53JlM61OFkQqa3xJJM7NGE5ya_4XFrAG5k_gDS6pJhuO30COHMedWtBKi-4WXVjqJYTuIssY58K4vFRPUcA" alt="Cosmetic dentistry results"/>
+        </div>
+        <div class="order-1 lg:order-2">
+          <div class="inline-flex items-center gap-2 bg-secondary-fixed text-secondary px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider mb-6">
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings:'FILL' 1;">auto_awesome</span>
+            Cosmetic Dentistry
+          </div>
+          <h3 class="text-2xl md:text-3xl font-bold text-primary mb-4 tracking-tight">Your Dream Smile, Realized</h3>
+          <p class="text-on-surface-variant leading-relaxed mb-6 text-sm">Our cosmetic services blend artistry with advanced dental science to create smiles that are as unique as you are. Whether you want a subtle refresh or a dramatic transformation, we'll craft the perfect plan.</p>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center gap-3 text-sm text-on-surface"><span class="material-symbols-outlined text-on-tertiary-container text-[20px]" style="font-variation-settings:'FILL' 1;">check_circle</span>Porcelain veneers</li>
+            <li class="flex items-center gap-3 text-sm text-on-surface"><span class="material-symbols-outlined text-on-tertiary-container text-[20px]" style="font-variation-settings:'FILL' 1;">check_circle</span>Professional teeth whitening (Zoom! & take-home)</li>
+            <li class="flex items-center gap-3 text-sm text-on-surface"><span class="material-symbols-outlined text-on-tertiary-container text-[20px]" style="font-variation-settings:'FILL' 1;">check_circle</span>Smile design & makeovers</li>
+            <li class="flex items-center gap-3 text-sm text-on-surface"><span class="material-symbols-outlined text-on-tertiary-container text-[20px]" style="font-variation-settings:'FILL' 1;">check_circle</span>Dental bonding & contouring</li>
+            <li class="flex items-center gap-3 text-sm text-on-surface"><span class="material-symbols-outlined text-on-tertiary-container text-[20px]" style="font-variation-settings:'FILL' 1;">check_circle</span>Gum contouring (gingival sculpting)</li>
+          </ul>
+          <a href="contact.html" class="inline-flex items-center gap-2 bg-secondary text-white font-semibold text-sm px-6 py-3 rounded-lg hover:shadow-lg transition-all">
+            Free Consultation <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Orthodontics -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20 fade-in-section" id="ortho">
+        <div>
+          <div class="inline-flex items-center gap-2 bg-secondary-fixed text-secondary px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider mb-6">
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings:'FILL' 1;">settings</span>
+            Orthodontics
+          </div>
+          <h3 class="text-2xl md:text-3xl font-bold text-primary mb-4 tracking-tight">Straighten Up — Discreetly</h3>
+          <p class="text-on-surface-variant leading-relaxed mb-6 text-sm">Modern orthodontic solutions have transformed dramatically. Today's options are more comfortable, faster, and virtually invisible. Achieve the straight smile you've always wanted at any age.</p>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-center gap-3 text-sm text-on-surface"><span class="material-symbols-outlined text-on-tertiary-container text-[20px]" style="font-variation-settings:'FILL' 1;">check_circle</span>Invisalign&reg; clear aligners</li>
+            <li class="flex items-center gap-3 text-sm text-on-surface"><span class="material-symbols-outlined text-on-tertiary-container text-[20px]" style="font-variation-settings:'FILL' 1;">check_circle</span>Traditional metal braces</li>
+            <li class="flex items-center gap-3 text-sm text-on-surface"><span class="material-symbols-outlined text-on-tertiary-container text-[20px]" style="font-variation-settings:'FILL' 1;">check_circle</span>Ceramic tooth-colored braces</li>
+            <li class="flex items-center gap-3 text-sm text-on-surface"><span class="material-symbols-outlined text-on-tertiary-container text-[20px]" style="font-variation-settings:'FILL' 1;">check_circle</span>Retainer fittings & replacements</li>
+          </ul>
+          <a href="contact.html" class="inline-flex items-center gap-2 bg-secondary text-white font-semibold text-sm px-6 py-3 rounded-lg hover:shadow-lg transition-all">
+            Get Assessed <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </a>
+        </div>
+        <div class="relative rounded-3xl overflow-hidden shadow-2xl h-[400px]">
+          <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCX7nGBDpFFZYMQfsEtqOyB69I8bLQ7HzMCEzoZ-SFrZVUvw_Nbor9fIN66TkP6lj3K_WXbxbgErIqhHSSjWvkG0zuGVYH-S7o0hQP7Gq-Pm_Nn8SiXWL6XRZy6YsZrfa1wThuaPFdOuH7OeVKW2E55W3w9-WJgRxAKz1crCIF9hSpXYUoMVMyUt920KDmicsfrEABZbXZe3bB3IP0-EQ2WSpCzgyWgjrtZYdH4u8iIHgwQTQ6XM-nnW3mt9hFN3-rOXZ4OP_GRmeso" alt="Orthodontics — Invisalign results"/>
+        </div>
+      </div>
+
+      <!-- Emergency Care full-width CTA -->
+      <div class="bg-gradient-to-r from-error/10 via-error-container to-error/10 border border-error/20 rounded-3xl p-10 md:p-14 flex flex-col md:flex-row items-center justify-between gap-8 mb-6 fade-in-section" id="emergency">
+        <div class="flex items-start gap-6">
+          <div class="w-16 h-16 rounded-2xl bg-error flex items-center justify-center flex-shrink-0">
+            <span class="material-symbols-outlined text-white text-[32px]" style="font-variation-settings:'FILL' 1;">emergency</span>
+          </div>
+          <div>
+            <h3 class="text-2xl font-bold text-primary mb-2">Dental Emergency? We're Here.</h3>
+            <p class="text-on-surface-variant text-sm leading-relaxed max-w-lg">Severe toothache, broken tooth, lost crown, or any urgent dental issue — we reserve same-day slots just for you. Don't suffer in pain.</p>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-4 flex-shrink-0">
+          <a href="tel:5551234567" class="inline-flex items-center gap-2 bg-error text-white font-bold text-sm px-8 py-4 rounded-lg hover:shadow-xl transition-all">
+            <span class="material-symbols-outlined text-[18px]">call</span>Call Now
+          </a>
+          <a href="contact.html" class="inline-flex items-center gap-2 border border-error text-error font-semibold text-sm px-8 py-4 rounded-lg hover:bg-error hover:text-white transition-all">
+            Book Online
+          </a>
+        </div>
+      </div>
+
+      <!-- Additional Services Cards -->
+      <div class="text-center mb-12 mt-20 fade-in-section">
+        <h2 class="text-2xl md:text-3xl font-bold text-primary tracking-tight">More Specialized Services</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="p-6 bg-white border border-outline-variant rounded-2xl hover:shadow-xl transition-all duration-300 group fade-in-section">
+          <div class="w-12 h-12 rounded-xl bg-secondary-fixed flex items-center justify-center mb-4 text-secondary group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-[28px]" style="font-variation-settings:'FILL' 1;">healing</span>
+          </div>
+          <h4 class="font-bold text-primary mb-2">Dental Implants</h4>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Permanent tooth replacement that looks, feels, and functions like natural teeth. The gold standard in tooth restoration.</p>
+        </div>
+        <div class="p-6 bg-white border border-outline-variant rounded-2xl hover:shadow-xl transition-all duration-300 group fade-in-section">
+          <div class="w-12 h-12 rounded-xl bg-secondary-fixed flex items-center justify-center mb-4 text-secondary group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-[28px]" style="font-variation-settings:'FILL' 1;">child_care</span>
+          </div>
+          <h4 class="font-bold text-primary mb-2">Pediatric Dentistry</h4>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Gentle, fun, and anxiety-free dental care for children from their first tooth through their teenage years.</p>
+        </div>
+        <div class="p-6 bg-white border border-outline-variant rounded-2xl hover:shadow-xl transition-all duration-300 group fade-in-section">
+          <div class="w-12 h-12 rounded-xl bg-secondary-fixed flex items-center justify-center mb-4 text-secondary group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-[28px]" style="font-variation-settings:'FILL' 1;">bedtime</span>
+          </div>
+          <h4 class="font-bold text-primary mb-2">Sleep Apnea Treatment</h4>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Custom oral appliance therapy as a CPAP alternative. Wake up refreshed and snore-free.</p>
+        </div>
+        <div class="p-6 bg-white border border-outline-variant rounded-2xl hover:shadow-xl transition-all duration-300 group fade-in-section">
+          <div class="w-12 h-12 rounded-xl bg-secondary-fixed flex items-center justify-center mb-4 text-secondary group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-[28px]" style="font-variation-settings:'FILL' 1;">sentiment_satisfied</span>
+          </div>
+          <h4 class="font-bold text-primary mb-2">TMJ / Jaw Pain</h4>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Diagnosis and treatment of jaw pain, clicking, and dysfunction with customized splint therapy.</p>
+        </div>
+        <div class="p-6 bg-white border border-outline-variant rounded-2xl hover:shadow-xl transition-all duration-300 group fade-in-section">
+          <div class="w-12 h-12 rounded-xl bg-secondary-fixed flex items-center justify-center mb-4 text-secondary group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-[28px]" style="font-variation-settings:'FILL' 1;">vaccines</span>
+          </div>
+          <h4 class="font-bold text-primary mb-2">Sedation Dentistry</h4>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Nitrous oxide and oral sedation options for anxiety-free dental care. Perfect for nervous patients.</p>
+        </div>
+        <div class="p-6 bg-white border border-outline-variant rounded-2xl hover:shadow-xl transition-all duration-300 group fade-in-section">
+          <div class="w-12 h-12 rounded-xl bg-secondary-fixed flex items-center justify-center mb-4 text-secondary group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-[28px]" style="font-variation-settings:'FILL' 1;">photo_camera</span>
+          </div>
+          <h4 class="font-bold text-primary mb-2">3D Digital Imaging</h4>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Cone beam CT and intraoral scanning for precise, radiation-minimized diagnostics and treatment planning.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Strip -->
+  <section class="py-16 bg-secondary">
+    <div class="max-w-container-max mx-auto px-6 text-center fade-in-section">
+      <h2 class="text-2xl md:text-3xl font-bold text-white mb-4 tracking-tight">Ready to Transform Your Smile?</h2>
+      <p class="text-on-secondary-container mb-8 leading-relaxed text-sm max-w-xl mx-auto">Schedule your comprehensive consultation today and discover exactly what's possible for your unique smile.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="contact.html" class="inline-flex items-center gap-2 bg-white text-secondary font-bold text-sm px-8 py-4 rounded-lg hover:shadow-xl transition-all">
+          <span class="material-symbols-outlined text-[18px]">calendar_today</span>Book Now
+        </a>
+        <a href="tel:5551234567" class="inline-flex items-center gap-2 border border-white/60 text-white font-semibold text-sm px-8 py-4 rounded-lg hover:bg-white/10 transition-all">
+          <span class="material-symbols-outlined text-[18px]">call</span>(555) 123-4567
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-primary-container text-white">
+  <div class="max-w-container-max mx-auto px-6 pt-12 pb-8">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
+      <div class="md:col-span-1">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-8 h-8 bg-secondary rounded-lg flex items-center justify-center"><span class="material-symbols-outlined text-white text-[18px]" style="font-variation-settings:'FILL' 1;">dentistry</span></div>
+          <span class="font-bold text-lg text-white">BrightSmile Dental</span>
+        </div>
+        <p class="text-on-primary-container text-sm leading-relaxed">Excellence in modern dentistry.</p>
+      </div>
+      <div>
+        <h4 class="font-bold text-xs text-white mb-4 uppercase tracking-widest">Quick Links</h4>
+        <ul class="flex flex-col gap-2 text-sm">
+          <li><a class="text-on-primary-container hover:text-white transition-colors" href="index.html">Home</a></li>
+          <li><a class="text-on-primary-container hover:text-white transition-colors" href="services.html">Services</a></li>
+          <li><a class="text-on-primary-container hover:text-white transition-colors" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-xs text-white mb-4 uppercase tracking-widest">Contact</h4>
+        <ul class="flex flex-col gap-3 text-sm">
+          <li class="flex items-start gap-2 text-on-primary-container"><span class="material-symbols-outlined text-secondary-container text-[16px]">location_on</span>123 Medical Plaza, Chicago, IL</li>
+          <li class="flex items-center gap-2 text-on-primary-container"><span class="material-symbols-outlined text-secondary-container text-[16px]">call</span><a href="tel:5551234567" class="hover:text-white">(555) 123-4567</a></li>
+          <li class="flex items-center gap-2 text-on-primary-container"><span class="material-symbols-outlined text-secondary-container text-[16px]">mail</span><a href="mailto:care@brightsmile.com" class="hover:text-white">care@brightsmile.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-xs text-white mb-4 uppercase tracking-widest">Hours</h4>
+        <ul class="flex flex-col gap-1 text-sm text-on-primary-container">
+          <li class="flex justify-between"><span>Mon&ndash;Thu</span><span>8AM&ndash;6PM</span></li>
+          <li class="flex justify-between"><span>Friday</span><span>8AM&ndash;4PM</span></li>
+          <li class="flex justify-between"><span>Saturday</span><span>9AM&ndash;1PM</span></li>
+          <li class="flex justify-between mt-1 pt-1 border-t border-on-primary-container/20"><span>Sunday</span><span class="text-error-container">Closed</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-on-primary-container/20 pt-6 flex flex-col md:flex-row justify-between items-center gap-3">
+      <p class="text-on-primary-container text-sm">&copy; 2024 BrightSmile Dental. All rights reserved.</p>
+      <div class="flex gap-4 text-sm">
+        <a class="text-on-primary-container hover:text-white transition-colors" href="#">Privacy Policy</a>
+        <a class="text-on-primary-container hover:text-white transition-colors" href="#">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

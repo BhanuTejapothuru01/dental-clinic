@@ -1,0 +1,202 @@
+/* ============================================
+   BrightSmile Dental — Global Stylesheet
+   Design System: Clinical Precision
+   ============================================ */
+
+/* ---- Base Reset & Typography ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---- Material Symbols ---- */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  vertical-align: middle;
+  user-select: none;
+}
+
+/* ---- Glassmorphism Header ---- */
+.glass-header {
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  background-color: rgba(247, 249, 251, 0.85);
+  box-shadow: 0 1px 0 0 rgba(118, 119, 125, 0.15);
+}
+
+/* ---- Scroll Animation ---- */
+.fade-in-section {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-in-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger children */
+.fade-in-section:nth-child(2) { transition-delay: 0.1s; }
+.fade-in-section:nth-child(3) { transition-delay: 0.2s; }
+.fade-in-section:nth-child(4) { transition-delay: 0.3s; }
+
+/* ---- Gallery Cards ---- */
+.smile-card:hover .overlay {
+  opacity: 1;
+}
+
+.smile-card .overlay {
+  transition: opacity 0.4s ease;
+}
+
+/* ---- Video Thumbnails ---- */
+.video-container:hover .play-btn {
+  transform: scale(1.12);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+.play-btn {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.3s ease;
+}
+
+/* ---- FAQ Accordion ---- */
+.faq-item {
+  transition: box-shadow 0.25s ease;
+}
+
+.faq-item:has(.faq-trigger[aria-expanded="true"]) {
+  box-shadow: 0 4px 20px rgba(0, 101, 145, 0.08);
+  border-color: #006591;
+}
+
+.faq-trigger[aria-expanded="true"] .faq-icon {
+  transform: rotate(180deg);
+}
+
+.faq-content {
+  transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.3s ease;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+}
+
+.faq-content.open {
+  opacity: 1;
+  max-height: 300px;
+}
+
+/* ---- Service Cards ---- */
+.service-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0, 101, 145, 0.03) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.service-card:hover::before {
+  opacity: 1;
+}
+
+/* ---- Counter animation ---- */
+.counter {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Form Inputs ---- */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 101, 145, 0.15);
+}
+
+input:user-valid,
+select:user-valid,
+textarea:user-valid {
+  border-color: #009485;
+}
+
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+  border-color: #ba1a1a;
+}
+
+/* ---- Urgency Banner ---- */
+.urgency-banner {
+  position: relative;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* ---- Smooth link transitions ---- */
+a {
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f2f4f6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c6c6cd;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #006591;
+}
+
+/* ---- Print styles ---- */
+@media print {
+  .glass-header, footer, .fixed {
+    display: none;
+  }
+}
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .fade-in-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .smile-card img,
+  .video-container img {
+    transition: none;
+  }
+}
